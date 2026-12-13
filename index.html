@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<style>
+  body { margin: 0; }
+
+  /* Fixed background (works on mobile too) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("background.jpg") center / cover no-repeat,
+                linear-gradient(135deg, #1f4e5f, #6b3f69); /* fallback */
+  }
+
+  /* Scrolling glass box */
+  .glass {
+    box-sizing: border-box;
+    width: min(700px, 90%);
+    min-height: 200vh;
+    margin: 15vh auto;
+    padding: 2rem;
+    color: #fff;
+    font: 1.1rem/1.6 system-ui, sans-serif;
+    text-shadow: 0 1px 3px rgba(0,0,0,.6);
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.3);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+</style>
+</head>
+<body>
+  <main class="glass">
+<h1> The Pint: Shitty Music </h1>
+    <p>and other things</p>
+  </main>
+</body>
+</html>
