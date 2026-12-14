@@ -34,17 +34,204 @@
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
   }
+
+  .fn-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.fn-mark {
+  all: unset;
+  cursor: pointer;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.fn-mark:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.fn-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%) translateY(4px);
+  width: max-content;
+  max-width: 260px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 999;
+}
+
+.fn-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #1e293b;
+}
+
+.fn-wrap:hover .fn-bubble,
+.fn-wrap:focus-within .fn-bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.inline-gif {
+  display: inline-block;
+  vertical-align: middle;
+  height: 2em; /* Matches text size; change to a px value like 48px if you want it bigger */
+  width: auto;
+  margin: 0 0.35em; /* Breathing room on the left and right */
+  border-radius: 6px;
+ }
+ .faq-box {
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: ##2a5b61;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+}
+
+.faq-box summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+/* Remove default browser triangle */
+.faq-box summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Custom + / − icon on the right */
+.faq-box summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.faq-box[open] summary::after {
+  content: "−";
+}
+
+.faq-answer {
+  padding: 0 1.25rem 1rem;
+  color: #ffffff;
+  line-height: 1.6;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 0.75rem;
+}
 </style>
 </head>
+<script>
+  const clickSound = new Audio("mouse.mp3");
+  clickSound.volume = 0.35;
+
+  document.addEventListener("click", () => {
+    clickSound.currentTime = 0;
+    clickSound.play().catch(() => {
+      // Ignore if the audio file path is invalid or blocked
+    });
+  });
+</script>
 <body>
   <main class="glass">
     
-<h1> The Pint: Shitty Music </h1> <img type="gif" src="nanami-adobe-madobe-nanami.gif">
+<h1> The Pint - Shitty Music 🍺 </h1> <img type="gif" src="nanami-adobe-madobe-nanami.gif">
     <p></p>
     <h2>What do i do?</h2>
     <img type="gif" src="nanami-madobe-madobe-nanami.gif">
-    <p>I "make" music that is meant to be funny and unhinged. Sort of like the music in "One More Lawn". Just typing shit that comes into my mind into Suno.</p>
-    <h3>Check it out! <a href="https://suno.com/@thepint">Click here</a></h3>
+    <p>I "make" music that is meant to be funny and unhinged. Sort of like the music in <a href="store.steampowered.com/app/5378110/One_More_Lawn/">One More Lawn</a>. Just typing shit that comes into my mind into Suno.</p>
+    <h4>Check it out! <a href="https://suno.com/@thepint">Click hear</a></h4>
+    <p></p>
+    <h2> Genuine Lyrical Talent </h2>
+    <p> I can make songs out of things people would never think about, or want to. My inner shitzophrenic <span class="fn-wrap"><button type="button" class="fn-mark" aria-describedby="fn-1"><sup>?</sup></button><span id="fn-1" role="tooltip" class="fn-bubble">i know how its spelled</span></span> lyricist is very strong </p>
+
+    <h2> NSFAQ<span class="fn-wrap"><button type="button" class="fn-mark" aria-describedby="fn-1"><sup>?</sup></button><span id="fn-1" role="tooltip" class="fn-bubble">Not So Frequently (or ever) Asked Questions</span></span> <img src="madobenanami-madobe.gif" alt="Looping animation" class="inline-gif" width="200" /> </h2>
+
+    <details class="faq-box">
+  <summary>Is this just AI slop?</summary>
+  <div class="faq-answer">
+    This is Premium AI slop
+  </div>
+</details>
+
+<details class="faq-box">
+  <summary>Why?</summary>
+  <div class="faq-answer">
+    Why not?
+  </div>
+</details>
+
+<details class="faq-box">
+  <summary>Butter chicken recipe</summary>
+  <div class="faq-answer">
+Here's a simple and authentic dish that showcases the beauty of chicken.
+
+Ingredients:
+1. 2 boneless, skinless chicken breasts
+2. 3 tablespoons olive oil
+3. 2 cups chicken broth
+4. 2 tablespoons minced garlic
+5. 2 tablespoons lemon juice
+6. ½ teaspoon salt
+7. ¼ teaspoon pepper
+8. ⅛ teaspoon Dijon mustard (optional)
+9. 1 small onion, finely chopped
+10. 3 cloves garlic, minced
+11. 1 can chicken broth
+12. 1 tablespoon vegetable oil or a similar high-heat cooking liquid
+
+Instructions:
+
+1. Preheat your oven to 450 degrees Fahrenheit (237 degrees Celsius) for the best results in the pan.
+
+2. In a large skillet, combine the chicken with olive oil and garlic. Season with salt and pepper according to taste before adding it to the skillet.
+
+3. Add the chicken broth and cook until heated through but not boiling. Stir occasionally to avoid sticking. Once the chicken has cooked well, remove from the heat and let it rest for about 10 minutes.
+
+4. In a pan over medium-high heat, melt the Dijon mustard in a small bowl and stir in the minced garlic and onion. Add the chicken broth and cook until liquid is reduced to match the amount of liquid used, about 30 seconds to 1 minute. Stir constantly.
+
+5. Add the chicken back into the pan where it was prepared. Simmer for an additional 2 minutes or until cooked through if necessary (optional).
+
+6. Remove from the heat and let everything rest for a few minutes before serving with your favorite sauce, such as the spicy tomato based chicken sauce you're familiar with.
+
+Enjoy! -Smollm2
+  </div>
+</details>
+
+<details class="faq-box">
+  <summary>Why is Nanami holding a beer pint?</summary>
+  <div class="faq-answer">
+    Its the only way to enjoy the music 🍺🍺🍺
+  </div>
+</details>
+
   </main>
 </body>
 </html>
+
